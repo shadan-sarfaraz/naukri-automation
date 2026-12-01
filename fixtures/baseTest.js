@@ -4,6 +4,7 @@ const { LandingPage } = require('../pages/LandingPage');
 const { LoginPage } = require('../pages/LoginPage');
 const { JobSearchResultsPage } = require('../pages/JobSearchResultsPage');
 const { JobDetailPage } = require('../pages/JobDetailPage');
+const { QuestionnaireHandler } = require('../utils/QuestionnaireHandler');
 
 const test = base.test.extend({
     homePage: async ({ page }, use) => {
@@ -20,6 +21,9 @@ const test = base.test.extend({
     },
     jobDetailPage: async ({ page }, use) => {
         await use(new JobDetailPage(page));
+    },
+    questionnaireHandler: async ({ page }, use) => {
+        await use(new QuestionnaireHandler(page));
     },
 });
 
